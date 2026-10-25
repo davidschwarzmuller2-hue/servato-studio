@@ -53,7 +53,7 @@
     {
       "@type": "Question",
       "name": "Muss ich Texte und Bilder selbst liefern?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wir führen ein Interview von rund 45 Minuten, daraus schreibe ich Ihre Texte. Für Bilder nehme ich Ihre vorhandenen Aufnahmen oder Stockfotos, deren Lizenz die gewerbliche Nutzung ausdrücklich erlaubt. Den Nachweis bekommen Sie bei der Übergabe." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Bei Studio und Wachstum nicht: Die Texte schreibe ich nach einem Interview von rund 45 Minuten, die Bilder suchen wir aus dem aus, was Sie haben, sonst planen wir einen Fototermin. Bei der Visitenkarte klären wir im Erstgespräch, was Sie schon haben." }
     }
   ]
 }
@@ -65,11 +65,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=59">
-<link rel="stylesheet" href="styles/nocturne.css?v=59">
-<link rel="stylesheet" href="styles/site.css?v=59">
-<link rel="stylesheet" href="styles/hell.css?v=59">
-<link rel="stylesheet" href="styles/apple.css?v=59">
+<link rel="stylesheet" href="fonts/fonts.css?v=62">
+<link rel="stylesheet" href="styles/nocturne.css?v=62">
+<link rel="stylesheet" href="styles/site.css?v=62">
+<link rel="stylesheet" href="styles/hell.css?v=62">
+<link rel="stylesheet" href="styles/apple.css?v=62">
 </head>
 <body>
 
@@ -115,7 +115,7 @@
 
 <section class="wrap page-hero schein schein--d">
   <h1>Ein Festpreis, <em class="serif">kein Stundenzettel</em>.</h1>
-  <p class="muted">Sie wissen vor Projektstart, was die Website kostet. Gezahlt wird in zwei Raten: die Hälfte bei Auftrag, der Rest beim Livegang.</p>
+  <p class="muted">Gezahlt wird in zwei Raten: die Hälfte bei Auftrag, der Rest beim Livegang.</p>
 </section>
 
 <!-- Graues Band im Apple-Look: der .wrap sitzt INNEN, damit die
@@ -124,7 +124,7 @@
 <section class="wrap section" data-reveal style="padding-top:clamp(16px,2vw,32px)">
   <div class="plans" data-stagger>
     <div class="plan">
-      <div class="plan__head"><span class="plan__name">Visitenkarte</span></div>
+      <div class="plan__head"><h2 class="plan__name">Visitenkarte</h2></div>
       <p class="plan__for">Für Betriebe, die endlich seriös auffindbar sein wollen.</p>
       <div class="plan__price"><b>590 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
@@ -137,7 +137,7 @@
     </div>
 
     <div class="plan plan--featured schein schein--karte schein--terrakotta">
-      <div class="plan__head"><span class="plan__name">Studio</span><span class="plan__badge">Empfohlen</span></div>
+      <div class="plan__head"><h2 class="plan__name">Studio</h2><span class="plan__badge">Empfohlen</span></div>
       <p class="plan__for">Der Standard für Handwerk, Praxen und Gastronomie.</p>
       <div class="plan__price"><b>1.190 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
@@ -152,7 +152,7 @@
     </div>
 
     <div class="plan">
-      <div class="plan__head"><span class="plan__name">Wachstum</span></div>
+      <div class="plan__head"><h2 class="plan__name">Wachstum</h2></div>
       <p class="plan__for">Für mehrere Standorte oder echten Online-Vertrieb.</p>
       <div class="plan__price"><b>2.190 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
@@ -161,14 +161,13 @@
         <li>Filial- oder Sprachversionen</li>
         <li>Shop oder Buchungssystem</li>
         <li>Monatliche Auswertung und Pflege</li>
-        <li>Direkte Nummer für Änderungen</li>
       </ul>
       <a class="btn" href="kontakt.html?paket=Wachstum">Wachstum anfragen</a>
     </div>
   </div>
 
-  <p class="plan__aside muted-2"><b>Dazu auf Wunsch: Betreuung für 29 € im Monat.</b> Darin stecken Hosting, Updates, Backups und kleine Änderungen. Kündbar mit vier Wochen zum Monatsende. Hosten Sie selbst, zahlen Sie dafür nichts an mich.</p>
-  <p class="plan__aside muted-2">Alle Preise sind Endpreise: Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Die Domaingebühr zahlen Sie direkt an den Anbieter, soweit im Angebot nicht anders benannt. Es gelten die <a href="agb.html">AGB</a>. Diese Preise sind Richtwerte. Verbindlich ist das schriftliche Angebot nach dem Erstgespräch.</p>
+  <p class="plan__aside muted-2"><b>Dazu auf Wunsch: <a href="leistungen.html#l-betreuung">Betreuung</a> für 29 € im Monat</b>, mit Hosting, kündbar mit vier Wochen zum Monatsende. Hosten Sie selbst, zahlen Sie dafür nichts an mich.</p>
+  <p class="plan__aside muted-2">Endpreise, keine Umsatzsteuer (Kleinunternehmer nach § 19 UStG). Die Domaingebühr zahlen Sie direkt an den Anbieter. Den verbindlichen Festpreis nennt das schriftliche Angebot nach dem Erstgespräch. Es gelten die <a href="agb.html">AGB</a>.</p>
 
   <!-- Eigener Baustein .inklusive, nur auf dieser Seite: vier Spalten mit
        Haarlinie dazwischen, kein Kasten. Verwandt mit .klartext auf
@@ -208,7 +207,7 @@
     </div>
     <div class="faq__item">
       <button type="button" class="faq__q"><span>Muss ich Texte und Bilder selbst liefern?</span><span class="faq__icon" aria-hidden="true">+</span></button>
-      <div class="faq__a"><div><p>Nein. Wir führen ein Interview von rund 45 Minuten, daraus schreibe ich Ihre Texte. Für Bilder nehme ich Ihre vorhandenen Aufnahmen oder Stockfotos, deren Lizenz die gewerbliche Nutzung ausdrücklich erlaubt. Den Nachweis bekommen Sie bei der Übergabe.</p></div></div>
+      <div class="faq__a"><div><p>Bei Studio und Wachstum nicht: Die Texte schreibe ich nach einem Interview von rund 45 Minuten, die Bilder suchen wir aus dem aus, was Sie haben, sonst planen wir einen Fototermin. Bei der Visitenkarte klären wir im Erstgespräch, was Sie schon haben. Mehr unter <a href="leistungen.html#l-texte">Leistungen</a>.</p></div></div>
     </div>
   </div>
 </section>
@@ -237,6 +236,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=59"></script>
+<script src="js/app.js?v=62"></script>
 </body>
 </html>

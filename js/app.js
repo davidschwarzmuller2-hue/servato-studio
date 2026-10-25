@@ -340,6 +340,9 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
 (function initForm() {
   const form = $('[data-contact-form]');
   if (!form) return;
+  /* Ohne JavaScript prueft der Browser die Pflichtfelder (kein novalidate im
+     HTML). Mit JavaScript uebernehmen die eigenen Meldungen. */
+  form.noValidate = true;
   const formNote = $('[data-form-note]');
   const telefon = $('#sv-phone', form);
   const nurAnruf = $$('[data-nur-anruf]', form);
@@ -355,7 +358,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
      kontakt.html?paket=Studio. Dann steht es im Textfeld und als
      verstecktes Feld in der Anfrage, ohne dass jemand tippen muss. */
   const paket = new URLSearchParams(location.search).get('paket');
-  if (paket && /^[A-Za-zÄÖÜäöü -]{2,30}$/.test(paket)) {
+  if (['Visitenkarte', 'Studio', 'Wachstum'].includes(paket)) {
     $('[data-form-paket]', form).value = paket;
     const msg = $('#sv-msg', form);
     if (!msg.value) msg.value = 'Ich interessiere mich für das Paket ' + paket + '.';
@@ -416,6 +419,8 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
       'Das Absenden hat gerade nicht geklappt. Schreiben Sie mir direkt an ' +
       '<a href="mailto:servatostudio@gmail.com">servatostudio@gmail.com</a> ' +
       'oder rufen Sie an: <a href="tel:+491789126559">0178 9126559</a>.';
+    formNote.tabIndex = -1;
+    formNote.focus();
   }
 
   function showDone(anruf) {

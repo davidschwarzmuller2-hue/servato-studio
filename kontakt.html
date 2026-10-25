@@ -47,11 +47,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=59">
-<link rel="stylesheet" href="styles/nocturne.css?v=59">
-<link rel="stylesheet" href="styles/site.css?v=59">
-<link rel="stylesheet" href="styles/hell.css?v=59">
-<link rel="stylesheet" href="styles/apple.css?v=59">
+<link rel="stylesheet" href="fonts/fonts.css?v=62">
+<link rel="stylesheet" href="styles/nocturne.css?v=62">
+<link rel="stylesheet" href="styles/site.css?v=62">
+<link rel="stylesheet" href="styles/hell.css?v=62">
+<link rel="stylesheet" href="styles/apple.css?v=62">
 </head>
 <body>
 
@@ -119,12 +119,15 @@
         <li><b>Minute 1–5</b><span>Was Ihr Betrieb macht, und wer bei Ihnen anrufen soll.</span></li>
         <li><b>Minute 5–10</b><span>Ich suche Sie nebenbei bei Google und sage Ihnen, was ich finde und was ein Kunde findet.</span></li>
         <li><b>Minute 10–20</b><span>Was sich lohnt, was es kostet, wie lange es dauert. Und was sich nicht lohnt.</span></li>
-        <li><b>Danach</b><span>lege ich auf und schicke ein Angebot per Mail. Kein zweiter Anruf, kein Nachfassen.</span></li>
+        <li><b>Danach</b><span>Ich lege auf und schicke ein Angebot per Mail. Kein zweiter Anruf, kein Nachfassen.</span></li>
       </ul>
     </div>
 
+    <!-- Kein novalidate im HTML: Ohne JavaScript prueft der Browser die
+         Pflichtfelder selbst. Mit JavaScript schaltet initForm die Pruefung
+         auf die eigenen Meldungen um. -->
     <form class="form" data-contact-form name="kontakt" method="POST" action="/danke.html"
-          data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="kontakt">
       <input type="hidden" name="paket" value="" data-form-paket>
       <p class="form__hp" aria-hidden="true"><label>Dieses Feld bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -178,8 +181,8 @@
       <p class="form__note" data-form-note role="alert" hidden></p>
       <button type="submit" class="btn btn--accent btn--block">Erstgespräch anfragen</button>
       <p class="form__legende"><span aria-hidden="true">*</span> Pflichtfeld. Ihre Angaben
-        gehen an mich und an den Formulardienst meines Hosters. Sie werden gelöscht, sobald Ihre
-        Anfrage erledigt ist, und nie zu Werbezwecken weitergegeben.</p>
+        gehen an mich und an den Formulardienst meines Hosters. Gelöscht wird nach spätestens sechs
+        Monaten, außer daraus wird ein Auftrag. Weitergegeben wird nichts.</p>
     </form>
   </div>
 </section>
@@ -199,6 +202,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=59"></script>
+<script src="js/app.js?v=62"></script>
 </body>
 </html>

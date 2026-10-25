@@ -110,11 +110,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=59">
-<link rel="stylesheet" href="styles/nocturne.css?v=59">
-<link rel="stylesheet" href="styles/site.css?v=59">
-<link rel="stylesheet" href="styles/hell.css?v=59">
-<link rel="stylesheet" href="styles/apple.css?v=59">
+<link rel="stylesheet" href="fonts/fonts.css?v=62">
+<link rel="stylesheet" href="styles/nocturne.css?v=62">
+<link rel="stylesheet" href="styles/site.css?v=62">
+<link rel="stylesheet" href="styles/hell.css?v=62">
+<link rel="stylesheet" href="styles/apple.css?v=62">
 </head>
 <body class="hat-himmel">
 
@@ -202,15 +202,6 @@
 <section class="buehne" id="top">
   <div class="wrap buehne__inner">
 
-    <!-- Stand hier vorher als „Verfügbar für neue Projekte" — eine Aussage
-         über mich, kein Angebot an den Leser. Jetzt ein Link auf den
-         Website-Check weiter unten: der unverbindlichere zweite Weg neben
-         dem Erstgespräch. -->
-    <a class="buehne__badge buehne__badge--cta" href="#check">
-      <span class="buehne__punkt" aria-hidden="true"></span>Kostenloser
-      Website-Check in 30 Sekunden<span class="buehne__badge-pfeil" aria-hidden="true"> →</span>
-    </a>
-
     <!-- Kein <br>: der Umbruch bleibt text-wrap:balance ueberlassen. Gemessen
          ergibt das bei 22ch drei ausgewogene Zeilen (599/422/601 px); ab 24ch
          reisst eine Waisenzeile von 94 px auf. -->
@@ -226,7 +217,10 @@
            fuehrt weiterhin das Etikett ueber der Ueberschrift. -->
       <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
     </div>
-    <p class="buehne__mikro">Kostenlos und unverbindlich · Antwort innerhalb eines Werktags</p>
+    <!-- Der Weg zum Website-Check stand als Etikett ueber der Ueberschrift
+         und las sich wie ein Kicker. Jetzt als leiser Link unter den Knoepfen:
+         der unverbindlichere zweite Weg, nach den zwei Hauptwegen. -->
+    <p class="buehne__mikro"><a class="buehne__check" href="#check">Erst prüfen? Der Website-Check dauert 30 Sekunden<span aria-hidden="true">→</span></a></p>
 
 
     <figure class="buehne__beweis">
@@ -351,17 +345,13 @@
       </div>
       <div class="abschluss__fact">
         <dt>Danach ein Festpreis</dt>
-        <dd>Schriftlich, ohne Kleingedrucktes.</dd>
+        <dd>Schriftlich, im Angebot.</dd>
       </div>
       <div class="abschluss__fact">
         <dt>Oder eine Absage</dt>
         <dd>Passt es nicht, sage ich Ihnen, woran Sie einen guten Ersatz erkennen.</dd>
       </div>
     </dl>
-    <p class="abschluss__sign">
-      <img src="assets/logo-mark-dunkel.png" alt="" width="26" height="20">
-      Sie erreichen mich direkt. <b>David Schwarzmüller</b>
-    </p>
   </div>
 </section>
 
@@ -379,6 +369,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=59"></script>
+<script src="js/app.js?v=62"></script>
 </body>
 </html>
