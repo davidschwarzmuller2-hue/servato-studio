@@ -1,0 +1,124 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Linear-Disziplin — Stand 30.09.2026
+
+   Wird als LETZTE Datei geladen und nimmt Deko zurueck. Grundlage ist der
+   Vergleich mit Linear: eine Schrift, ein Akzent, eine Linie, ein Schatten.
+   Zuruecknehmen = diese <link>-Zeile aus den HTML-Dateien loeschen.
+   ═════════════════════════════════════════════════════════════════════ */
+
+:root, body {
+  /* Grauskala in 5 Stufen statt 7 loser Werte */
+  --color-bg:        #ffffff;
+  --color-surface:   #fafaf9;
+  --color-line:      #e6e6e3;
+  --color-text:      #1b1c1e;
+  --grau-gedaempft:  #5c5e63;
+  --grau-blass:      #8a8c91;
+
+  /* Ein Akzent — nur fuer Aktionen. Gold ist raus. */
+  --color-accent:     #12a05c;
+  --color-accent-2:   #12a05c;
+  --color-accent-100: #eaf7f0;
+  --color-accent-200: #cdeedc;
+  --color-accent-300: #8fd6b0;
+  --color-accent-400: #12a05c;
+  --color-accent-500: #12a05c;
+  --color-accent-600: #0e8a4e;
+  --color-accent-700: #0a6b3c;
+
+  /* Drei Rundungen */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+
+  /* Kanten statt Schatten */
+  --shadow-sm: inset 0 0 0 1px var(--color-line);
+  --shadow-md: inset 0 0 0 1px var(--color-line);
+  --shadow-lg: inset 0 0 0 1px var(--color-line);
+}
+
+/* ---------- 1. Gold-Kursiv raus ----------
+   Die Betonung laeuft jetzt ueber Farbe: gleiche Schrift, gedaempftes Grau. */
+.serif,
+em.serif {
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  background: none !important;
+  color: var(--grau-gedaempft) !important;
+  -webkit-text-fill-color: var(--grau-gedaempft) !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+}
+
+/* ---------- 2. Ueberschriften ruhiger ---------- */
+body h1, body h2, body h3,
+body .buehne__h1 {
+  font-weight: 500;
+  letter-spacing: -0.022em;
+}
+body .buehne__h1 {
+  font-size: clamp(34px, 6vw, 68px);
+  line-height: 1.04;
+  max-width: 14em;
+}
+body h2 { letter-spacing: -0.02em; }
+@media (max-width: 640px) {
+  body .buehne__h1 { letter-spacing: -0.02em; }
+}
+
+/* ---------- 3. Kein Farbverlauf, kein Schleier ---------- */
+.himmel { display: none !important; }
+.schein::before,
+.schein::after { display: none !important; }
+body.hat-himmel .header__inner {
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+}
+
+/* ---------- 4. Ein Akzent: der Hauptknopf ---------- */
+body .btn--glanz,
+body .btn--dunkel {
+  background: var(--color-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+body .btn--glanz:hover,
+body .btn--dunkel:hover { background: var(--color-accent-600) !important; }
+.btn--glanz::before,
+.btn--glanz::after { display: none !important; }
+
+::selection { background: var(--color-accent-200); }
+body { caret-color: var(--color-accent); }
+
+/* ---------- 5. Linien statt Schatten ---------- */
+[class*="card"],
+.overview__card, .plans > *, .leck > * {
+  box-shadow: inset 0 0 0 1px var(--color-line) !important;
+  border-color: transparent !important;
+}
+[class*="card"]:hover,
+.overview__card:hover { transform: none !important; }
+
+/* ---------- 6. Fliesstext auf die Skala ---------- */
+body { font-size: 16px; color: var(--color-text); letter-spacing: -0.011em; }
+body .buehne__sub { font-size: 17px; color: var(--grau-gedaempft); }
+
+/* ---------- 7. Beweis statt Deko: Beispielseite unter dem Hero ---------- */
+.buehne__beweis {
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  max-width: 1040px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  padding: 8px;
+}
+.buehne__beweis img {
+  display: block; width: 100%; height: auto;
+  border-radius: 6px;
+}
+.buehne__beweis figcaption {
+  font-size: 13px; color: var(--grau-blass);
+  padding: 10px 6px 2px;
+}
