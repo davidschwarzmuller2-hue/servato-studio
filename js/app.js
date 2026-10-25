@@ -88,7 +88,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
   const PFAD_SEITE = [
     {
       q: 'Wie sieht Ihre Seite auf dem Handy aus?',
-      hint: 'Vier von fünf Besuchern kommen über das Smartphone.',
+      hint: 'Die meisten Besucher kommen über das Smartphone.',
       options: [
         { label: 'Man muss zoomen und schieben', score: 4,
           note: 'Am Handy verlieren Sie Besucher, bevor sie Ihr Angebot überhaupt gesehen haben.' },
@@ -121,7 +121,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
         { label: 'Ein paar im Jahr', score: 8,
           note: 'Vereinzelte Anfragen zeigen: Leute kommen an. Es hakt am Weg von Interesse zu Kontakt.' },
         { label: 'Regelmäßig, aber es dürfte mehr sein', score: 16,
-          note: 'Die Seite arbeitet bereits. Erfahrungsgemäß liegt hier der günstigste Zuwachs überhaupt.' },
+          note: 'Die Seite arbeitet bereits. Hier liegt oft der günstigste Zuwachs überhaupt.' },
         { label: 'So viele, dass ich kaum hinterherkomme', score: 26, good: true,
           note: 'Ihre Seite bringt, was sie soll. An Ihrer Stelle würde ich daran nichts anfassen.' }
       ]

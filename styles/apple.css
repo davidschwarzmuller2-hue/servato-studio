@@ -1041,7 +1041,7 @@ body .buehne__mikro { font-size: 14px; letter-spacing: 0; text-transform: none; 
 .karte-stufe__kopf { justify-content: flex-start; }
 
 /* probleme: Karte 4 hatte eine kleinere h2 als die anderen drei. */
-.leck--kompakt .leck__text h2 { font-size: inherit; max-width: 15ch; }
+.leck--kompakt .leck__text h2 { font-size: clamp(26px, 3.4vw, 40px); max-width: 15ch; }
 /* Die Suchergebnis-Attrappe ist keine zweite Karte mehr, sondern eine Flaeche. */
 .suche { border: 0; box-shadow: none; background: #f5f5f7; }
 .suche__zeile { background: #fff; }
@@ -1079,3 +1079,21 @@ body .buehne__mikro { font-size: 14px; letter-spacing: 0; text-transform: none; 
 /* Auf der grauen Suchflaeche brauchte "Ihr Betrieb" einen Ton dunkler
    (vorher 4,27:1, jetzt 5,1:1). */
 .treffer--aus .treffer__name { color: #636368; }
+
+/* ══ Runde 7 · Prüfrunde 3 (25/32) ═══════════════════════════════════ */
+
+/* Kontakt: overflow:hidden machte .contact zum Scrollbereich, der Ablauf
+   klebte deshalb nicht neben dem Formular. */
+body .contact { overflow: visible; }
+
+/* Preise: Betreuung und Steuerhinweis waren 13 px grau, also genau das
+   Kleingedruckte, das Leistungen nicht verspricht. Paketname kräftiger
+   als die Zeile "Alles aus ..., dazu". */
+.plan__aside { font-size: 15px; color: #333; }
+.plan__name { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+
+/* Startseite: zwei Haarlinien vor dem Fuss. Die untere des Abschlusses faellt weg. */
+.abschluss { background-size: 100% 1px, 0 0; }
+
+/* Verweise im Fliesstext der Arbeiten und Ablaufkarten. */
+.stueck__satz a, .karte-stufe p a { color: var(--color-accent); text-underline-offset: 3px; }
