@@ -47,12 +47,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=51">
-<link rel="stylesheet" href="styles/nocturne.css?v=51">
-<link rel="stylesheet" href="styles/site.css?v=51">
-<link rel="stylesheet" href="styles/hell.css?v=51">
-<link rel="stylesheet" href="styles/apple.css?v=51">
-<link rel="stylesheet" href="styles/linear.css?v=51">
+<link rel="stylesheet" href="fonts/fonts.css?v=56">
+<link rel="stylesheet" href="styles/nocturne.css?v=56">
+<link rel="stylesheet" href="styles/site.css?v=56">
+<link rel="stylesheet" href="styles/hell.css?v=56">
+<link rel="stylesheet" href="styles/apple.css?v=56">
 </head>
 <body>
 
@@ -60,7 +59,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="probleme.html">Probleme</a>
@@ -81,7 +80,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="index.html"><img src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="index.html">Start</a>
@@ -97,7 +96,6 @@
 <main id="inhalt">
 
 <section class="wrap page-hero schein schein--c">
-  <div class="kicker">Leistungen</div>
   <!-- &nbsp; vor dem Gedankenstrich: er darf nie eine Zeile anführen -->
   <h1>Was drinsteckt, <em class="serif">ohne Kleingedrucktes</em>.</h1>
   <p class="muted">Kein Bauchladen. Was Sie bekommen, entscheidet das Ziel Ihres Betriebs, nicht eine Featureliste.</p>
@@ -106,10 +104,9 @@
 <section class="wrap section" id="umfang" style="padding-top:clamp(20px,3vw,40px)">
   <div class="split">
     <div>
-      <div class="kicker">Der Umfang</div>
-      <h2>Sechs Dinge, die <em class="serif">immer</em> dabei sind.</h2>
+      <h2>Sechs Bausteine, <em class="serif">ein Ziel</em>.</h2>
     </div>
-    <p class="lead muted">Kein Baukasten für alles, sondern ein Umfang, der zu einem Betrieb mit Adresse und Telefonnummer passt. Ohne Aufpreis-Liste.</p>
+    <p class="lead muted">Ihr Telefon soll klingeln. Welche Bausteine in welchem Paket stecken, steht auf der <a href="preise.html">Preisseite</a>.</p>
   </div>
 
   <!-- Der Index: links die feststehende Liste mit der wandernden Goldmarke,
@@ -160,7 +157,7 @@
         <p class="idx__preis"><b>29&nbsp;€</b> im Monat, vier Wochen Kündigungsfrist</p>
         <p class="idx__satz">Hosting, Updates, Backups. <em>Oder alle Zugänge,</em> wenn Sie lieber selbst ran wollen.</p>
         <h3>Betreuung nach dem Livegang.</h3>
-        <p>Kleine Änderungen sind drin. Lieber selbst? Dann bekommen Sie alle Zugänge.</p>
+        <p>Kleine Änderungen sind im Monatspreis drin.</p>
       </article>
     </div>
   </div>
@@ -173,7 +170,6 @@
 <section class="wrap section" id="ablauf" data-reveal>
   <div class="split">
     <div>
-      <div class="kicker">So funktioniert’s</div>
       <h2>Vier Wochen, vier Schritte, <em class="serif">ein Festpreis</em>.</h2>
     </div>
     <p class="lead muted">Sie führen einen Betrieb, keine Website-Projekte. Ihr Aufwand: rund drei Stunden. Texte, Bilder und Technik übernehme ich.</p>
@@ -205,56 +201,44 @@
       <li class="pfad__stufe">
         <div class="karte-stufe">
           <div class="karte-stufe__kopf">
-            <span class="mono karte-stufe__no">01</span>
+            <span class="karte-stufe__no">01</span>
             <span class="karte-stufe__zeit">Tag 1</span>
           </div>
           <div class="karte-stufe__titel">Erstgespräch</div>
           <p>Zwanzig Minuten am Telefon: Was verkaufen Sie, wer soll anrufen, was ärgert Sie an der jetzigen Seite. Danach kommt das Angebot.</p>
-          <ul class="karte-stufe__marken">
-            <li>Kennenlernen</li><li>Ihre Ziele</li><li>Angebot</li>
-          </ul>
           <div class="karte-stufe__aufwand muted-3 rule-top rule-fade">Ihr Aufwand: 20 Minuten</div>
         </div>
       </li>
       <li class="pfad__stufe">
         <div class="karte-stufe">
           <div class="karte-stufe__kopf">
-            <span class="mono karte-stufe__no">02</span>
+            <span class="karte-stufe__no">02</span>
             <span class="karte-stufe__zeit">Woche 1</span>
           </div>
           <div class="karte-stufe__titel">Entwurf</div>
           <p>Ihre Startseite als klickbarer Entwurf, am Handy und am Rechner, mit echten Texten statt Blindtext.</p>
-          <ul class="karte-stufe__marken">
-            <li>Startseite</li><li>Handy &amp; Rechner</li><li>Echte Texte</li>
-          </ul>
-          <div class="karte-stufe__aufwand muted-3 rule-top rule-fade">Ihr Aufwand: 1 Feedback-Runde</div>
+          <div class="karte-stufe__aufwand muted-3 rule-top rule-fade">Ihr Aufwand: 45 Minuten Interview, eine Feedback-Runde</div>
         </div>
       </li>
       <li class="pfad__stufe">
         <div class="karte-stufe">
           <div class="karte-stufe__kopf">
-            <span class="mono karte-stufe__no">03</span>
+            <span class="karte-stufe__no">03</span>
             <span class="karte-stufe__zeit">Woche 2–3</span>
           </div>
           <div class="karte-stufe__titel">Umsetzung</div>
           <p>Alle Seiten gebaut, Formulare, Termine, Statistik und lokales SEO eingerichtet, jede Ansicht geprüft.</p>
-          <ul class="karte-stufe__marken">
-            <li>Alle Seiten</li><li>Formulare &amp; Termine</li><li>Lokales SEO</li>
-          </ul>
           <div class="karte-stufe__aufwand muted-3 rule-top rule-fade">Ihr Aufwand: Inhalte freigeben</div>
         </div>
       </li>
       <li class="pfad__stufe">
         <div class="karte-stufe">
           <div class="karte-stufe__kopf">
-            <span class="mono karte-stufe__no">04</span>
+            <span class="karte-stufe__no">04</span>
             <span class="karte-stufe__zeit">Woche 4</span>
           </div>
           <div class="karte-stufe__titel">Live &amp; Betreuung</div>
           <p>Umzug der Domain, Einweisung per Video, danach auf Wunsch laufende Pflege.</p>
-          <ul class="karte-stufe__marken">
-            <li>Domain-Umzug</li><li>Einweisung</li><li>Pflege</li>
-          </ul>
           <div class="karte-stufe__aufwand muted-3 rule-top rule-fade">Ihr Aufwand: 30 Minuten</div>
         </div>
       </li>
@@ -263,15 +247,16 @@
 </section>
 </div>
 
-<section class="wrap section" data-reveal style="padding-top:0">
-  <div class="split">
-    <div>
-      <div class="kicker">Nächster Schritt</div>
-      <h2>Zwanzig Minuten, <em class="serif">ehrlich beraten</em>.</h2>
-    </div>
-    <div>
-      <p class="lead muted">Passt Ihr Vorhaben zu mir, und ich zu Ihnen? Das klärt sich am schnellsten am Telefon. Unverbindlich, ohne Verkaufsdruck.</p>
-      <a class="btn btn--accent" href="kontakt.html" style="margin-top:22px">Erstgespräch anfragen <span aria-hidden="true" style="opacity:.7">→</span></a>
+<!-- Seitenabschluss .schluss: gehoert zum Rahmen wie Kopf- und Fusszeile
+     und steht deshalb auf jeder Unterseite gleich gebaut. Nur die Frage
+     wechselt je Seite. Ersetzt die vier verschiedenen .split-Abschluesse,
+     die alle "zwanzig Minuten, kostenlos" wiederholten. -->
+<section class="schluss" aria-labelledby="schluss-titel">
+  <div class="wrap schluss__inner">
+    <h2 id="schluss-titel">Was davon brauchen Sie? <em class="serif">Fragen Sie mich</em>.</h2>
+    <div class="schluss__wege">
+      <a class="btn btn--dunkel" href="kontakt.html">Erstgespräch anfragen</a>
+      <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
     </div>
   </div>
 </section>
@@ -290,6 +275,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=51"></script>
+<script src="js/app.js?v=56"></script>
 </body>
 </html>

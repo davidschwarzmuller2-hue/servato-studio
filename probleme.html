@@ -47,12 +47,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=51">
-<link rel="stylesheet" href="styles/nocturne.css?v=51">
-<link rel="stylesheet" href="styles/site.css?v=51">
-<link rel="stylesheet" href="styles/hell.css?v=51">
-<link rel="stylesheet" href="styles/apple.css?v=51">
-<link rel="stylesheet" href="styles/linear.css?v=51">
+<link rel="stylesheet" href="fonts/fonts.css?v=56">
+<link rel="stylesheet" href="styles/nocturne.css?v=56">
+<link rel="stylesheet" href="styles/site.css?v=56">
+<link rel="stylesheet" href="styles/hell.css?v=56">
+<link rel="stylesheet" href="styles/apple.css?v=56">
 </head>
 <body>
 
@@ -60,7 +59,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="probleme.html" aria-current="page">Probleme</a>
@@ -81,7 +80,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="index.html"><img src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="index.html">Start</a>
@@ -97,7 +96,6 @@
 <main id="inhalt">
 
 <section class="wrap page-hero schein schein--b">
-  <div class="kicker">Schwachstellen</div>
   <h1>Vier Stellen, an denen Sie <em class="serif">gerade Kunden verlieren</em>.</h1>
   <p class="muted">Nicht am Preis. Sondern bevor Sie überhaupt die Chance hatten, zu überzeugen.</p>
 </section>
@@ -359,7 +357,7 @@
           <span class="vgl__schild">Neue Seite</span>
         </div>
       </div>
-      <figcaption class="muted-3"><b>Zwei von drei</b> Patienten informieren sich online, bevor sie einen Termin machen · Bertelsmann Stiftung. Links eine nachgebaute Beispielseite, Praxisname frei erfunden – es ist kein realer Betrieb gemeint.</figcaption>
+      <figcaption class="muted-3"><b>Zwei von drei</b> Patienten informieren sich online, bevor sie einen Termin machen · Bertelsmann Stiftung. Links eine nachgebaute Beispielseite, Praxisname frei erfunden, kein realer Betrieb.</figcaption>
     </figure>
   </article>
 
@@ -405,15 +403,16 @@
 </div>
 </div>
 
-<section class="wrap section" data-reveal>
-  <div class="split">
-    <div>
-      <div class="kicker">Nächster Schritt</div>
-      <h2>Welches davon <em class="serif">haben Sie</em>?</h2>
-    </div>
-    <div>
-      <p class="lead muted">Im Erstgespräch suche ich Sie bei Google, während wir reden, und sage Ihnen, was ein Kunde findet. Zwanzig Minuten, kostenlos.</p>
-      <a class="btn btn--dunkel" href="kontakt.html" style="margin-top:22px">Erstgespräch anfragen <span aria-hidden="true" style="opacity:.7">→</span></a>
+<!-- Seitenabschluss .schluss: gehoert zum Rahmen wie Kopf- und Fusszeile
+     und steht deshalb auf jeder Unterseite gleich gebaut. Nur die Frage
+     wechselt je Seite. Ersetzt die vier verschiedenen .split-Abschluesse,
+     die alle "zwanzig Minuten, kostenlos" wiederholten. -->
+<section class="schluss" aria-labelledby="schluss-titel">
+  <div class="wrap schluss__inner">
+    <h2 id="schluss-titel">Welches davon <em class="serif">haben Sie</em>?</h2>
+    <div class="schluss__wege">
+      <a class="btn btn--dunkel" href="kontakt.html">Erstgespräch anfragen</a>
+      <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
     </div>
   </div>
 </section>
@@ -432,6 +431,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=51"></script>
+<script src="js/app.js?v=56"></script>
 </body>
 </html>

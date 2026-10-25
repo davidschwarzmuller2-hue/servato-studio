@@ -110,12 +110,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=51">
-<link rel="stylesheet" href="styles/nocturne.css?v=51">
-<link rel="stylesheet" href="styles/site.css?v=51">
-<link rel="stylesheet" href="styles/hell.css?v=51">
-<link rel="stylesheet" href="styles/apple.css?v=51">
-<link rel="stylesheet" href="styles/linear.css?v=51">
+<link rel="stylesheet" href="fonts/fonts.css?v=56">
+<link rel="stylesheet" href="styles/nocturne.css?v=56">
+<link rel="stylesheet" href="styles/site.css?v=56">
+<link rel="stylesheet" href="styles/hell.css?v=56">
+<link rel="stylesheet" href="styles/apple.css?v=56">
 </head>
 <body class="hat-himmel">
 
@@ -155,7 +154,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="index.html" class="active" aria-current="page">Start</a>
       <a href="probleme.html">Probleme</a>
@@ -176,7 +175,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="index.html"><img src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="index.html" aria-current="page">Start</a>
@@ -222,22 +221,22 @@
 
     <div class="buehne__handlung">
       <a class="btn btn--dunkel btn--glanz" href="kontakt.html" data-magnet><span>Erstgespräch anfragen</span></a>
-      <a class="btn" href="#check">Website-Check starten</a>
+      <!-- Zweiter Weg ist der Anruf: die Zeile darueber verspricht "Sie rufen an,
+           ich gehe ran", und vorher stand die Nummer nur im Fuss. Zum Check
+           fuehrt weiterhin das Etikett ueber der Ueberschrift. -->
+      <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
     </div>
-    <p class="buehne__mikro">Kostenlos und unverbindlich · Antwort am nächsten Werktag</p>
+    <p class="buehne__mikro">Kostenlos und unverbindlich · Antwort innerhalb eines Werktags</p>
 
-    <div class="buehne__leiste">
-      <span>Deutschlandweit</span>
-      <span>Einzelunternehmen</span>
-      <span>Seit 2026</span>
-    </div>
 
     <figure class="buehne__beweis">
+      <div class="buehne__rahmen">
       <picture>
         <source type="image/avif" srcset="assets/arbeiten/salzgarten-760.avif 760w, assets/arbeiten/salzgarten-1140.avif 1140w, assets/arbeiten/salzgarten-1520.avif 1520w" sizes="(max-width: 1100px) 100vw, 1040px">
         <img src="assets/arbeiten/salzgarten-1140.jpg" srcset="assets/arbeiten/salzgarten-760.jpg 760w, assets/arbeiten/salzgarten-1140.jpg 1140w, assets/arbeiten/salzgarten-1520.jpg 1520w" sizes="(max-width: 1100px) 100vw, 1040px" alt="Startseite der Beispiel-Website Salzgarten" width="1520" height="950" fetchpriority="high">
       </picture>
-      <figcaption>Beispiel: Salzgarten, Restaurant-Website</figcaption>
+      </div>
+      <figcaption>Konzeptprojekt Salzgarten, Restaurant · <a href="arbeiten.html">alle Arbeiten ansehen</a></figcaption>
     </figure>
 
   </div>
@@ -260,10 +259,9 @@
 <section class="wrap section" data-reveal style="padding-top:clamp(30px,4vw,56px)">
   <div class="split">
     <div>
-      <div class="kicker">In dreißig Sekunden</div>
       <h2>Wo steht Ihre Seite gerade?</h2>
     </div>
-    <p class="lead muted">Vier Fragen, danach eine ehrliche Einschätzung mit Punktzahl. Keine E-Mail-Adresse nötig.</p>
+    <p class="lead muted">Vier Fragen, danach eine ehrliche Einschätzung mit Punktzahl. Ohne E-Mail-Adresse.</p>
   </div>
   <div class="check" id="check">
     <!-- Siehe preise.html: ohne JavaScript ist der Check ein leerer Kasten. -->
@@ -279,7 +277,6 @@
     </noscript>
     <div class="check__card">
       <div class="check__head">
-        <span class="kicker">Website-Check</span>
         <span class="muted-2" style="font-size:12px" data-check-progress-label>Frage 1 von 4</span>
       </div>
       <div class="check__bar"><span data-check-bar style="width:0%"></span></div>
@@ -304,12 +301,11 @@
         </div>
         <div class="findings rule-top rule-fade" data-check-findings></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
-          <a class="btn btn--accent" href="kontakt.html" style="flex:1 1 160px;font-size:14.5px;padding:12px 16px">Ergebnis besprechen</a>
+          <a class="btn btn--accent" href="kontakt.html" data-check-weiter style="flex:1 1 160px;font-size:14.5px;padding:12px 16px">Ergebnis besprechen</a>
           <button type="button" class="btn" data-check-reset style="font-size:14.5px;padding:12px 16px">Neu starten</button>
         </div>
       </div>
     </div>
-    <p class="check__note muted-3">Vier Fragen, dreißig Sekunden. Keine E-Mail-Adresse nötig.</p>
   </div>
 </section>
 
@@ -320,10 +316,9 @@
 <section class="wrap section" id="branchen" data-reveal style="padding-top:0">
   <div class="split">
     <div>
-      <div class="kicker">Für wen ich baue</div>
       <h2>Betriebe, die man <em class="serif">anrufen</em> kann.</h2>
     </div>
-    <p class="lead muted">Handwerk, Praxen, Gastronomie. Betriebe mit einer Adresse, einer Nummer und Kunden aus derselben Stadt. Das sind meine Bereiche.</p>
+    <p class="lead muted">Betriebe mit einer Adresse, einer Nummer und Kunden aus derselben Stadt.</p>
   </div>
   <!-- Das <span> ist nicht schmückend, es ist die Mechanik: die Zeile fährt
        um ihre volle Breite nach rechts, das Wort um seine eigene zurück.
@@ -345,7 +340,6 @@
 <section class="wrap section" data-reveal>
   <div class="abschluss">
     <div class="abschluss__lead">
-      <div class="kicker">Nächster Schritt</div>
       <h2>Zwanzig Minuten am Telefon. <em class="serif">Egal, wo Ihr Betrieb steht</em>.</h2>
       <p class="muted">Telefon, Video oder E-Mail, ganz wie Sie möchten. Auch abends, wenn der Betrieb zu ist und Sie endlich Ruhe haben.</p>
       <a class="btn btn--accent" href="kontakt.html">Zum Kontakt <span aria-hidden="true" style="opacity:.7">→</span></a>
@@ -353,7 +347,7 @@
     <dl class="abschluss__facts" data-stagger>
       <div class="abschluss__fact">
         <dt>Kostenlos</dt>
-        <dd>Auch abends, wenn der Betrieb zu ist.</dd>
+        <dd>Auch wenn am Ende kein Auftrag steht.</dd>
       </div>
       <div class="abschluss__fact">
         <dt>Danach ein Festpreis</dt>
@@ -365,7 +359,7 @@
       </div>
     </dl>
     <p class="abschluss__sign">
-      <img src="assets/logo-mark.png" alt="" width="26" height="20">
+      <img src="assets/logo-mark-dunkel.png" alt="" width="26" height="20">
       Sie erreichen mich direkt. <b>David Schwarzmüller</b>
     </p>
   </div>
@@ -385,6 +379,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=51"></script>
+<script src="js/app.js?v=56"></script>
 </body>
 </html>

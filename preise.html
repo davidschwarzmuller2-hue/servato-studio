@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website-Preise: Festpreis ab 590 € · Servato Studio</title>
-<meta name="description" content="Drei Festpreis-Pakete zwischen 590 € und 2.190 € für Betriebe in Baden-Württemberg. Plus ein Rechner für Ihr Projekt. Alle Preise vorher schriftlich.">
+<meta name="description" content="Drei Festpreis-Pakete zwischen 590 € und 2.190 € für Handwerk, Praxen und Gastronomie. Endpreise, vorher schriftlich, Betreuung ab 29 € im Monat.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://servatostudio.de/preise">
 
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://servatostudio.de/preise">
 <meta property="og:title" content="Website-Preise: Festpreis ab 590 € · Servato Studio">
-<meta property="og:description" content="Drei Festpreis-Pakete zwischen 590 € und 2.190 € für Betriebe in Baden-Württemberg. Plus ein Rechner für Ihr Projekt. Alle Preise vorher schriftlich.">
+<meta property="og:description" content="Drei Festpreis-Pakete zwischen 590 € und 2.190 € für Handwerk, Praxen und Gastronomie. Endpreise, vorher schriftlich, Betreuung ab 29 € im Monat.">
 <meta property="og:image" content="https://servatostudio.de/assets/og-image-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,6 +40,24 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Sie sind neu. Warum sollte ich Ihnen mein Projekt geben?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Weil Sie Ihre Startseite als klickbaren Entwurf sehen, bevor Sie den Auftrag geben. Sie kaufen kein Versprechen, sondern etwas, das Sie schon in der Hand hatten. Was ich sonst zusage, steht auf der Seite Über mich." }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich Texte und Bilder selbst liefern?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Wir führen ein Interview von rund 45 Minuten, daraus schreibe ich Ihre Texte. Für Bilder nehme ich Ihre vorhandenen Aufnahmen oder Stockfotos, deren Lizenz die gewerbliche Nutzung ausdrücklich erlaubt. Den Nachweis bekommen Sie bei der Übergabe." }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,12 +65,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=51">
-<link rel="stylesheet" href="styles/nocturne.css?v=51">
-<link rel="stylesheet" href="styles/site.css?v=51">
-<link rel="stylesheet" href="styles/hell.css?v=51">
-<link rel="stylesheet" href="styles/apple.css?v=51">
-<link rel="stylesheet" href="styles/linear.css?v=51">
+<link rel="stylesheet" href="fonts/fonts.css?v=56">
+<link rel="stylesheet" href="styles/nocturne.css?v=56">
+<link rel="stylesheet" href="styles/site.css?v=56">
+<link rel="stylesheet" href="styles/hell.css?v=56">
+<link rel="stylesheet" href="styles/apple.css?v=56">
 </head>
 <body>
 
@@ -60,7 +77,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="probleme.html">Probleme</a>
@@ -81,7 +98,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="index.html"><img src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="index.html">Start</a>
@@ -97,9 +114,8 @@
 <main id="inhalt">
 
 <section class="wrap page-hero schein schein--d">
-  <div class="kicker">Preise</div>
   <h1>Ein Festpreis, <em class="serif">kein Stundenzettel</em>.</h1>
-  <p class="muted">Sie wissen vor Projektstart, was die Website kostet. Alle Preise sind Endpreise; als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Zahlbar in zwei Raten: halb bei Auftrag, halb beim Livegang.</p>
+  <p class="muted">Sie wissen vor Projektstart, was die Website kostet. Gezahlt wird in zwei Raten: die Hälfte bei Auftrag, der Rest beim Livegang.</p>
 </section>
 
 <!-- Graues Band im Apple-Look: der .wrap sitzt INNEN, damit die
@@ -110,81 +126,102 @@
     <div class="plan">
       <div class="plan__head"><span class="plan__name">Visitenkarte</span></div>
       <p class="plan__for">Für Betriebe, die endlich seriös auffindbar sein wollen.</p>
-      <div class="plan__price"><b>590 €</b><span>einmalig, keine USt.</span></div>
+      <div class="plan__price"><b>590 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
         <li>Onepager mit bis zu fünf Abschnitten</li>
         <li>Google-Unternehmensprofil eingerichtet</li>
         <li>Kontaktformular, Anfahrt, Öffnungszeiten</li>
         <li>Live in zwei Wochen</li>
       </ul>
-      <a class="btn" href="kontakt.html">Visitenkarte anfragen</a>
+      <a class="btn" href="kontakt.html?paket=Visitenkarte">Visitenkarte anfragen</a>
     </div>
 
     <div class="plan plan--featured schein schein--karte schein--terrakotta">
       <div class="plan__head"><span class="plan__name">Studio</span><span class="plan__badge">Empfohlen</span></div>
       <p class="plan__for">Der Standard für Handwerk, Praxen und Gastronomie.</p>
-      <div class="plan__price"><b>1.190 €</b><span>einmalig, keine USt.</span></div>
+      <div class="plan__price"><b>1.190 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
+        <li class="plan__plus">Alles aus Visitenkarte, dazu:</li>
         <li>Bis zu acht Unterseiten</li>
         <li>Texte und Bildauswahl inklusive</li>
         <li>Lokales SEO für Ihre Stadt</li>
         <li>Terminanfrage und Rückrufwunsch</li>
         <li>Live in vier Wochen</li>
       </ul>
-      <a class="btn btn--accent" href="kontakt.html">Studio anfragen</a>
+      <a class="btn btn--accent" href="kontakt.html?paket=Studio">Studio anfragen</a>
     </div>
 
     <div class="plan">
       <div class="plan__head"><span class="plan__name">Wachstum</span></div>
       <p class="plan__for">Für mehrere Standorte oder echten Online-Vertrieb.</p>
-      <div class="plan__price"><b>2.190 €</b><span>einmalig, keine USt.</span></div>
+      <div class="plan__price"><b>2.190 €</b><span>einmalig</span></div>
       <ul class="plan__features rule-top">
+        <li class="plan__plus">Alles aus Studio, dazu:</li>
         <li>Individuelles Design ohne Vorlage</li>
         <li>Filial- oder Sprachversionen</li>
         <li>Shop oder Buchungssystem</li>
         <li>Monatliche Auswertung und Pflege</li>
         <li>Direkte Nummer für Änderungen</li>
       </ul>
-      <a class="btn" href="kontakt.html">Wachstum anfragen</a>
+      <a class="btn" href="kontakt.html?paket=Wachstum">Wachstum anfragen</a>
     </div>
   </div>
 
-  <p class="plan__aside muted-2">Laufende Betreuung kostet 29 € im Monat: Hosting, Updates, Backups und kleine Änderungen. Kündbar mit vier Wochen zum Monatsende, kein Vertrag über Jahre.</p>
-  <p class="plan__aside muted-2">Endpreise ohne Umsatzsteuer (§ 19 UStG). Domain- und Hosting-Kosten Dritter sind nicht enthalten, soweit im Angebot nicht anders benannt. Es gelten die <a href="agb.html">AGB</a>. Diese Darstellung ist ein unverbindlicher Richtpreis, kein bindendes Angebot – verbindlich ist das schriftliche Angebot nach dem Erstgespräch.</p>
+  <p class="plan__aside muted-2"><b>Dazu auf Wunsch: Betreuung für 29 € im Monat.</b> Darin stecken Hosting, Updates, Backups und kleine Änderungen. Kündbar mit vier Wochen zum Monatsende. Hosten Sie selbst, zahlen Sie dafür nichts an mich.</p>
+  <p class="plan__aside muted-2">Alle Preise sind Endpreise: Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus. Die Domaingebühr zahlen Sie direkt an den Anbieter, soweit im Angebot nicht anders benannt. Es gelten die <a href="agb.html">AGB</a>. Diese Preise sind Richtwerte. Verbindlich ist das schriftliche Angebot nach dem Erstgespräch.</p>
 
   <!-- Eigener Baustein .inklusive, nur auf dieser Seite: vier Spalten mit
        Haarlinie dazwischen, kein Kasten. Verwandt mit .klartext auf
        ueber.html (Umriss-Ziffern, Rasterdisziplin), aber flach statt
        getönt — sonst kämpfen zwei Flächen direkt unter den Preiskarten. -->
   <div class="inklusive" data-reveal>
-    <div class="kicker">In jedem Paket</div>
+    <h2 class="inklusive__titel">In jedem Paket</h2>
     <div class="inklusive__grid" data-stagger>
       <div class="inklusive__item">
-        <span class="inklusive__no" aria-hidden="true">01</span>
         <h3>Festpreis, schriftlich</h3>
         <p>Vor Projektstart. Nachforderungen nur, wenn Sie selbst den Umfang erweitern.</p>
       </div>
       <div class="inklusive__item">
-        <span class="inklusive__no" aria-hidden="true">02</span>
         <h3>Handy zuerst gebaut</h3>
         <p>Die meisten Besucher kommen per Handy. Dort entscheidet sich alles.</p>
       </div>
       <div class="inklusive__item">
-        <span class="inklusive__no" aria-hidden="true">03</span>
-        <h3>Domain und Hosting</h3>
-        <p>Auf Ihren Namen eingerichtet. Umzug einer bestehenden Domain inklusive.</p>
-      </div>
-      <div class="inklusive__item">
-        <span class="inklusive__no" aria-hidden="true">04</span>
-        <h3>Alle Zugänge für Sie</h3>
-        <p>Quellcode, Domain, Google-Profil. Sie können jederzeit wechseln.</p>
+        <h3>Domain-Umzug inklusive</h3>
+        <p>Ihre bisherige Adresse bleibt. Der Umzug kostet nichts extra.</p>
       </div>
     </div>
-    <p class="inklusive__note">Das steht im Angebot, nicht im Kleingedruckten.</p>
   </div>
 
 </section>
 </div>
+
+<!-- FAQ: stand bis zum 25.10. auf ueber.html und wiederholte dort Preise,
+     Dauer und Betreuung, die hier und auf leistungen.html schon stehen.
+     Uebrig sind die zwei Fragen, die sonst nirgends beantwortet werden,
+     und zwar dort, wo entschieden wird. -->
+<section class="wrap wrap--narrow section" id="fragen" data-reveal>
+  <h2 class="fragen__titel">Zwei Fragen, <em class="serif">bevor Sie anfragen</em>.</h2>
+  <div class="faq" data-faq>
+    <div class="faq__item" data-open="true">
+      <button type="button" class="faq__q"><span>Sie sind neu. Warum sollte ich Ihnen mein Projekt geben?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+      <div class="faq__a"><div><p>Weil Sie Ihre Startseite als klickbaren Entwurf sehen, bevor Sie den Auftrag geben. Sie kaufen kein Versprechen, sondern etwas, das Sie schon in der Hand hatten. Was ich sonst zusage, steht auf der Seite <a href="ueber.html#ehrlich">Über mich</a>.</p></div></div>
+    </div>
+    <div class="faq__item">
+      <button type="button" class="faq__q"><span>Muss ich Texte und Bilder selbst liefern?</span><span class="faq__icon" aria-hidden="true">+</span></button>
+      <div class="faq__a"><div><p>Nein. Wir führen ein Interview von rund 45 Minuten, daraus schreibe ich Ihre Texte. Für Bilder nehme ich Ihre vorhandenen Aufnahmen oder Stockfotos, deren Lizenz die gewerbliche Nutzung ausdrücklich erlaubt. Den Nachweis bekommen Sie bei der Übergabe.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="schluss" aria-labelledby="schluss-titel">
+  <div class="wrap schluss__inner">
+    <h2 id="schluss-titel">Ihre Frage steht nicht dabei? <em class="serif">Dann stellen Sie sie mir</em>.</h2>
+    <div class="schluss__wege">
+      <a class="btn btn--dunkel" href="kontakt.html">Erstgespräch anfragen</a>
+      <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -200,6 +237,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=51"></script>
+<script src="js/app.js?v=56"></script>
 </body>
 </html>

@@ -13,6 +13,11 @@ const euro = n => n.toLocaleString('de-DE') + ' €';
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+/* Gezeichnete Zeichen statt Unicode-Glyphen: sitzen mittig und haben
+   dieselbe Strichstaerke wie die uebrigen Symbole. */
+const ICON_GUT = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v8"/><path d="M12 18.5v.01"/></svg>';
+
 /* =====================================================================
    1) Website-Check — verzweigt nach der ersten Frage in zwei Wege
    ===================================================================== */
@@ -198,6 +203,10 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     const verdict = VERDICTS[pfadName()].find(v => score >= v.min);
 
     $('[data-check-score]').textContent = score;
+    /* Die Punktzahl reist ins Kontaktformular mit, dort steht sie dann
+       schon im Textfeld. Ein Ergebnis zu besprechen soll kein Abtippen sein. */
+    const weiter = $('[data-check-weiter]');
+    if (weiter) weiter.href = 'kontakt.html?check=' + score;
     $('[data-check-verdict-title]').textContent = verdict.title;
     $('[data-check-verdict-body]').textContent = verdict.body;
 
@@ -206,7 +215,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     gewaehlt.forEach(o => {
       const row = document.createElement('div');
       row.className = 'finding' + (o.good ? ' finding--good' : '');
-      row.innerHTML = `<span class="finding__mark">${o.good ? '✓' : '!'}</span><span>${o.note}</span>`;
+      row.innerHTML = `<span class="finding__mark">${o.good ? ICON_GUT : ICON_HINWEIS}</span><span>${o.note}</span>`;
       list.appendChild(row);
     });
   }
@@ -271,6 +280,10 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   let offen = false;
 
   function setzen(auf) {
+    /* Fokus nur zurueckgeben, wenn das Menue wirklich offen war. Beim
+       Laden lief setzen(false) und zog den Fokus auf den Menueknopf:
+       goldener Ring auf dem Handy, Screenreader landeten im Menue. */
+    const warOffen = offen;
     offen = auf;
     menu.hidden = !auf;
     knopf.setAttribute('aria-expanded', String(auf));
@@ -280,7 +293,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
     if (auf) {
       const ziel = $('a', panel);
       if (ziel) ziel.focus();
-    } else {
+    } else if (warOffen) {
       knopf.focus();
     }
   }
@@ -311,8 +324,9 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   });
 
   /* Wird das Fenster auf Desktopbreite gezogen, verschwindet der Menüknopf —
-     dann muss auch das Menü weg, sonst bliebe die Seite gesperrt. */
-  window.matchMedia('(min-width: 880px)').addEventListener('change', e => {
+     dann muss auch das Menü weg, sonst bliebe die Seite gesperrt.
+     1040 px wie in site.css, vorher 880: dazwischen blieb ein offenes Menue stehen. */
+  window.matchMedia('(min-width: 1040px)').addEventListener('change', e => {
     if (e.matches && offen) setzen(false);
   });
 
@@ -327,34 +341,105 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const form = $('[data-contact-form]');
   if (!form) return;
   const formNote = $('[data-form-note]');
-  const noteDefault = formNote.textContent;
+  const telefon = $('#sv-phone', form);
+  const nurAnruf = $$('[data-nur-anruf]', form);
+
+  /* Ergebnis aus dem Website-Check uebernehmen (index.html). */
+  const punkte = new URLSearchParams(location.search).get('check');
+  if (punkte && /^\d{1,3}$/.test(punkte)) {
+    const msg = $('#sv-msg', form);
+    if (!msg.value) msg.value = 'Mein Website-Check: ' + punkte + ' von 100 Punkten. Ich würde das Ergebnis gern besprechen.';
+  }
+
+  /* Paket aus dem Link uebernehmen: preise.html verlinkt auf
+     kontakt.html?paket=Studio. Dann steht es im Textfeld und als
+     verstecktes Feld in der Anfrage, ohne dass jemand tippen muss. */
+  const paket = new URLSearchParams(location.search).get('paket');
+  if (paket && /^[A-Za-zÄÖÜäöü -]{2,30}$/.test(paket)) {
+    $('[data-form-paket]', form).value = paket;
+    const msg = $('#sv-msg', form);
+    if (!msg.value) msg.value = 'Ich interessiere mich für das Paket ' + paket + '.';
+  }
+
+  /* Anruf oder E-Mail: Bei E-Mail verschwinden Telefon und Zeitfeld,
+     und die Nummer ist nicht mehr Pflicht. */
+  function rueckweg() {
+    const anruf = $('input[name="rueckweg"]:checked', form).value === 'Anruf';
+    nurAnruf.forEach(el => { el.hidden = !anruf; });
+    telefon.required = anruf;
+    if (!anruf) feldOk(telefon);
+  }
+  $$('input[name="rueckweg"]', form).forEach(r => r.addEventListener('change', rueckweg));
+  rueckweg();
+
+  /* Eigene Fehlermeldungen statt der Browser-Blase: die duzte ("Fülle
+     dieses Feld aus"), stand nur am ersten Feld und verschwand wieder. */
+  const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  function meldung(feld) {
+    const id = feld.id + '-fehler';
+    let p = document.getElementById(id);
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'form__fehler';
+      p.id = id;
+      feld.closest('.form__feld').appendChild(p);
+    }
+    return p;
+  }
+  function feldOk(feld) {
+    feld.removeAttribute('aria-invalid');
+    feld.removeAttribute('aria-describedby');
+    const p = document.getElementById(feld.id + '-fehler');
+    if (p) p.remove();
+  }
+  function pruefen(feld) {
+    let gut = true;
+    if (feld.type === 'checkbox') gut = !feld.required || feld.checked;
+    else if (feld.required && !feld.value.trim()) gut = false;
+    else if (feld.type === 'email' && feld.value.trim()) gut = MAIL.test(feld.value.trim());
+    if (gut) { feldOk(feld); return true; }
+    const p = meldung(feld);
+    p.textContent = feld.dataset.fehler || 'Bitte füllen Sie dieses Feld aus.';
+    feld.setAttribute('aria-invalid', 'true');
+    feld.setAttribute('aria-describedby', p.id);
+    return false;
+  }
+  const pflicht = $$('input[data-fehler]', form);
+  /* Erst nach dem ersten Absenden live pruefen, sonst meckert das
+     Formular schon beim ersten Buchstaben. */
+  let versucht = false;
+  pflicht.forEach(f => f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', () => { if (versucht) pruefen(f); }));
 
   function showError() {
-    formNote.classList.add('form__note--error');
+    formNote.hidden = false;
     formNote.innerHTML =
       'Das Absenden hat gerade nicht geklappt. Schreiben Sie mir direkt an ' +
       '<a href="mailto:servatostudio@gmail.com">servatostudio@gmail.com</a> ' +
       'oder rufen Sie an: <a href="tel:+491789126559">0178 9126559</a>.';
   }
 
-  function showDone() {
+  function showDone(anruf) {
     form.innerHTML =
-      '<div class="form__done">' +
-      '<h3>Danke, Ihre Anfrage ist da.</h3>' +
-      '<p>Ich melde mich innerhalb eines Werktags bei Ihnen. Wenn es eilt, ' +
-      'erreichen Sie mich auch direkt unter 0178 9126559.</p>' +
+      '<div class="form__done" role="status">' +
+      '<h2 tabindex="-1">Danke, Ihre Anfrage ist da.</h2>' +
+      '<p>' + (anruf ? 'Ich rufe Sie innerhalb eines Werktags zurück.'
+                     : 'Ich antworte Ihnen innerhalb eines Werktags per E-Mail.') +
+      ' Wenn es eilt: <a href="tel:+491789126559">0178 9126559</a>.</p>' +
       '</div>';
+    $('h2', form).focus();
   }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    versucht = true;
+    const falsch = pflicht.filter(f => !f.closest('[hidden]') && !pruefen(f));
+    if (falsch.length) { falsch[0].focus(); return; }
 
+    const anruf = telefon.required;
     const btn = $('button[type="submit"]', form);
     btn.disabled = true;
     btn.textContent = 'Wird gesendet …';
-    formNote.classList.remove('form__note--error');
-    formNote.textContent = noteDefault;
+    formNote.hidden = true;
 
     try {
       const body = new URLSearchParams(new FormData(form)).toString();
@@ -364,7 +449,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
         body
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      showDone();
+      showDone(anruf);
     } catch (err) {
       btn.disabled = false;
       btn.textContent = 'Erstgespräch anfragen';

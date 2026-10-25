@@ -46,12 +46,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=51">
-<link rel="stylesheet" href="styles/nocturne.css?v=51">
-<link rel="stylesheet" href="styles/site.css?v=51">
-<link rel="stylesheet" href="styles/hell.css?v=51">
-<link rel="stylesheet" href="styles/apple.css?v=51">
-<link rel="stylesheet" href="styles/linear.css?v=51">
+<link rel="stylesheet" href="fonts/fonts.css?v=56">
+<link rel="stylesheet" href="styles/nocturne.css?v=56">
+<link rel="stylesheet" href="styles/site.css?v=56">
+<link rel="stylesheet" href="styles/hell.css?v=56">
+<link rel="stylesheet" href="styles/apple.css?v=56">
 </head>
 <body>
 
@@ -59,7 +58,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="index.html"><img class="header__mark" src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="probleme.html">Probleme</a>
@@ -80,7 +79,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="index.html"><img src="assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="index.html"><img src="assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="index.html">Start</a>
@@ -96,14 +95,9 @@
 <main id="inhalt">
 
 <section class="wrap page-hero schein schein--c">
-  <div class="kicker">Arbeiten</div>
   <h1>Arbeiten, die zeigen, <em class="serif">was möglich ist</em>.</h1>
-  <p class="muted">Ausgewählte Website-Konzepte für Handwerk, Praxen und Gastronomie.</p>
-  <p class="konzept konzept--block" style="margin-top:22px">Konzeptprojekte – kein Kundenauftrag</p>
-  <p class="muted-3" style="max-width:56ch;font-size:14px;line-height:1.6">Servato Studio ist im
-    Sommer 2026 gestartet. Was Sie hier sehen, sind Entwürfe, die ich für mich selbst gebaut habe,
-    um zu zeigen, wie ich arbeite. Die Betriebe sind erfunden. Es gibt keine Kundenstimmen und
-    keine Zahlen dazu, weil es beides ehrlicherweise noch nicht gibt.</p>
+  <p class="muted">Drei Entwürfe für Restaurant, Praxis und Handwerk, so gebaut, wie ich auch Ihre Seite bauen würde.</p>
+  <p class="konzept konzept--block" style="margin-top:22px">Konzeptprojekte: Die Betriebe sind erfunden</p>
 </section>
 
 <div class="leck-band">
@@ -123,10 +117,9 @@
         </picture>
       </div>
       <figcaption class="stueck__text">
-        <span class="stueck__nr" aria-hidden="true">01</span>
         <span class="stueck__branche">Restaurant</span>
-        <h3 class="stueck__name">Salzgarten</h3>
-        <p class="stueck__satz muted">Speisekarte als Webseite statt PDF, Tisch reservieren ohne Anruf, und ein Google-Profil, das zur Seite passt.</p>
+        <h2 class="stueck__name">Salzgarten</h2>
+        <p class="stueck__satz muted">Vier Seiten gebaut. Die Speisekarte steht direkt auf der Seite statt im PDF, den Tisch fragt man per Formular an, auch um 23 Uhr.</p>
       </figcaption>
     </figure>
     <figure class="stueck">
@@ -143,10 +136,9 @@
         </picture>
       </div>
       <figcaption class="stueck__text">
-        <span class="stueck__nr" aria-hidden="true">02</span>
         <span class="stueck__branche">Zahnarztpraxis</span>
-        <h3 class="stueck__name">Praxis Nordlicht</h3>
-        <p class="stueck__satz muted">Ruhiges Design mit viel Wei&szlig;raum, Termin anfragen rund um die Uhr, und ein erster Eindruck, der Vertrauen aufbaut.</p>
+        <h2 class="stueck__name">Praxis Nordlicht</h2>
+        <p class="stueck__satz muted">Gebaut ist die Startseite. Die Idee: viel Wei&szlig;raum, ein ruhiger erster Eindruck und der Terminwunsch ohne Warteschleife.</p>
       </figcaption>
     </figure>
     <figure class="stueck">
@@ -163,26 +155,25 @@
         </picture>
       </div>
       <figcaption class="stueck__text">
-        <span class="stueck__nr" aria-hidden="true">03</span>
         <span class="stueck__branche">Handwerksbetrieb</span>
-        <h3 class="stueck__name">Dachdeckerei Steinweg</h3>
-        <p class="stueck__satz muted">Karriereseite mit echten Fotos, Bewerbung per Handy ohne Anschreiben und eine eigene Seite je Stelle.</p>
+        <h2 class="stueck__name">Dachdeckerei Steinweg</h2>
+        <p class="stueck__satz muted">Gebaut ist die Startseite. Die Idee: Bewerbung per Handy ohne Anschreiben und eine eigene Seite je Stelle.</p>
       </figcaption>
     </figure>
   </div>
 </div>
 </div>
 
-<section class="wrap section" data-reveal>
-  <div class="split">
-    <div>
-      <div class="kicker">Nächster Schritt</div>
-      <h2>Und Ihr Betrieb? <em class="serif">Reden wir drüber</em>.</h2>
-    </div>
-    <div>
-      <p class="lead muted">Im Erstgespräch schauen wir uns an, welcher dieser drei Fälle Ihrem
-        am nächsten kommt. Zwanzig Minuten, kostenlos.</p>
-      <a class="btn btn--dunkel" href="kontakt.html" style="margin-top:22px">Erstgespräch anfragen <span aria-hidden="true" style="opacity:.7">→</span></a>
+<!-- Seitenabschluss .schluss: gehoert zum Rahmen wie Kopf- und Fusszeile
+     und steht deshalb auf jeder Unterseite gleich gebaut. Nur die Frage
+     wechselt je Seite. Ersetzt die vier verschiedenen .split-Abschluesse,
+     die alle "zwanzig Minuten, kostenlos" wiederholten. -->
+<section class="schluss" aria-labelledby="schluss-titel">
+  <div class="wrap schluss__inner">
+    <h2 id="schluss-titel">Und Ihr Betrieb? <em class="serif">Reden wir drüber</em>.</h2>
+    <div class="schluss__wege">
+      <a class="btn btn--dunkel" href="kontakt.html">Erstgespräch anfragen</a>
+      <a class="btn btn--tel" href="tel:+491789126559"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>0178 9126559</span></a>
     </div>
   </div>
 </section>
@@ -201,6 +192,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=51"></script>
+<script src="js/app.js?v=56"></script>
 </body>
 </html>

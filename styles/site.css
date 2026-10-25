@@ -1449,7 +1449,7 @@ p  { text-wrap: pretty; }
 /* Trenner ist das eigene Monogramm statt eines generischen Sterns */
 .marquee__mark {
   width: 0.62em; height: 0.5em; flex: none;
-  background-image: url('../assets/logo-mark.png');
+  background-image: url('../assets/logo-mark-dunkel.png');
   background-size: contain; background-repeat: no-repeat; background-position: center;
   opacity: 0.55;
 }

@@ -676,3 +676,312 @@ body { caret-color: var(--color-accent); }
     scrollbar-width: thin;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   Servato-Check 25.10.2026 (Nachtlauf)
+   Alles ab hier stammt aus der Pruef-Schleife. Ein Schnitt ab dieser
+   Zeile = Stand vor dem Check. Jede Regel sagt, welchen Befund sie loest.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* Bilder behalten ihr Seitenverhaeltnis. nocturne.css setzt nur
+   max-width:100% — ein <img width=1520 height=950> wurde auf dem Handy
+   dadurch auf 350 px Breite bei 950 px Hoehe gestaucht. */
+img { height: auto; }
+
+/* Der Beweis unter dem Hero: Bildschirmfoto in einem ruhigen
+   Browserrahmen. Haarkante + weit gestreuter Schatten wie die Karten,
+   oben drei Punkte statt eines erfundenen Adressfelds. */
+.buehne__beweis {
+  margin: clamp(48px, 7vw, 88px) auto 0;
+  max-width: 1040px;
+  width: 100%;
+}
+.buehne__rahmen {
+  position: relative;
+  border-radius: var(--radius-lg, 22px);
+  background: #fff;
+  padding: 34px 8px 8px;
+  box-shadow:
+    0 0 0 1px rgba(17, 17, 26, .07),
+    0 24px 60px -28px rgba(60, 40, 10, .28),
+    0 2px 6px -2px rgba(17, 17, 26, .06);
+}
+.buehne__rahmen::before {
+  content: "";
+  position: absolute;
+  left: 18px; top: 14px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #e4e1dc;
+  box-shadow: 14px 0 0 #e4e1dc, 28px 0 0 #e4e1dc;
+}
+.buehne__beweis img {
+  display: block;
+  width: 100%;
+  border-radius: calc(var(--radius-lg, 22px) - 8px);
+}
+.buehne__beweis figcaption {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #5c5c5c;
+  text-align: center;
+}
+.buehne__beweis figcaption a { color: var(--color-accent); text-underline-offset: 3px; }
+
+/* hidden heisst unsichtbar. .btn setzt display:inline-flex und schlug
+   damit das hidden-Attribut: "Zurueck" stand schon bei Frage 1 da. */
+[hidden] { display: none !important; }
+
+/* F09 · probleme: Die Landeringe hatten ihre Fuellung nur innerhalb
+   no-preference. Mit "Animationen aus" (Windows-Einstellung, typisch
+   bei aelteren Nutzern) standen dort zwei schwarze Vollkreise. */
+.g-landung { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; }
+
+/* F10 · leistungen Handy: Die Pillenzeile klebte bei top:0 und lag unter
+   der schwebenden Kopfzeile (62 px). Jetzt klebt sie darunter. */
+@media (max-width: 820px) {
+  .idx__nav { top: 62px; }
+  .idx__item { scroll-margin-top: 132px; }
+}
+
+/* F11 · leistungen: inaktive Index-Eintraege lagen bei 2,7:1. 64 % von
+   #282828 auf Weiss ergeben 4,6:1 und bleiben sichtbar zurueckgenommen. */
+.idx__liste a { color: color-mix(in srgb, var(--color-text) 64%, #fff); }
+@media (max-width: 820px) {
+  .idx__liste a { color: color-mix(in srgb, var(--color-text) 72%, #fff); }
+}
+
+/* F12 · Kein reines Schwarz. Die Knoepfe stehen jetzt auf demselben
+   warmen Fast-Schwarz wie der Hero-Knopf, eine Spur Bernstein darin. */
+body .btn--dunkel,
+body .btn--accent,
+body .header__cta.btn--accent { background: #1d1a15; border-color: #1d1a15; color: #fff; }
+body .btn--dunkel:hover,
+body .btn--accent:hover { background: #2b2620; border-color: #2b2620; color: #fff; }
+body .btn--glanz { background: #1d1a15 !important; }
+body .btn--glanz:hover { background: #2b2620 !important; }
+
+/* F13 · Nichts unter 12 px. */
+.plan__badge { font-size: 12px; }
+.karte-stufe__zeit, .karte-stufe__aufwand { font-size: 12.5px; }
+.karte-stufe__marken li { font-size: 12.5px; }
+.form__legende, .form__note { font-size: 13px; }
+.stueck__branche { font-size: 12.5px; }
+
+/* F16 · arbeiten: der Projektname erbte 55 % Grau von figcaption und
+   stand blasser als seine eigene Beschreibung. Die Nummern 01 bis 03
+   sind raus, der Name steht jetzt links buendig. */
+.stueck__text { color: var(--color-text); grid-template-columns: 1fr; }
+.stueck__branche, .stueck__name, .stueck__satz { grid-column: 1; }
+.stueck__name { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; }
+
+/* F17 · preise: Der Listenpunkt war ein Gedankenstrich. Jetzt ein
+   goldener Punkt, optisch auf die erste Zeile gesetzt. */
+.plan__features li::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--color-accent); margin-top: .62em; flex: none;
+}
+
+/* M01 · Die Kicker-Pillen ueber den Ueberschriften sind raus (26 Stueck).
+   Die Ueberschrift traegt ihr Gewicht selbst. Wo die Pille Inhalt hatte,
+   steht jetzt eine echte Ueberschrift. */
+.inklusive__titel {
+  font-size: clamp(20px, 2.2vw, 24px);
+  letter-spacing: -0.02em;
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+}
+
+/* ══ Runde 2 · Kontakt ═══════════════════════════════════════════════ */
+
+/* Direktwege gleich unter der Ueberschrift: Anruf zuerst. */
+.kontakt__direkt { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.kontakt__direkt .btn { gap: 9px; }
+.kontakt__direkt svg { flex: none; }
+
+/* K01 · Karte in Karte aufgeloest: Die graue Flaeche um das Formular ist
+   weg, der Leuchtfleck auch. Das Formular ist die einzige Karte. */
+body .contact {
+  background: none; border: 0; box-shadow: none; border-radius: 0;
+  padding: clamp(8px, 2vw, 24px) 0 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact__glow { display: none; }
+@media (min-width: 900px) {
+  body .contact { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); }
+}
+/* K02 · Am Handy steht das Formular zuerst, der Ablauf danach. */
+@media (max-width: 899px) {
+  .contact .form { order: -1; }
+}
+.contact h2 { margin-bottom: 22px; }
+.contact__points--plan li span { font-size: 15px; line-height: 1.6; color: #333; }
+
+/* K03 · Felder: weisser Grund, sichtbarer Rand (3:1), 16 px Schrift,
+   damit iOS beim Antippen nicht hineinzoomt. */
+body .form { gap: 16px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg, 22px); }
+.form label, .form legend { font-size: 14px; color: #333; margin-bottom: 6px; }
+body .form input:not([type="checkbox"]):not([type="radio"]),
+body .form textarea {
+  background: #fff; border: 1px solid #c9c9cf; font-size: 16px; min-height: 48px;
+  border-radius: 12px;
+}
+body .form textarea { min-height: 104px; }
+.form ::placeholder { color: #6b6b70; opacity: 1; }
+body .form input:focus-visible, body .form textarea:focus-visible {
+  border-color: var(--color-accent); outline: 2px solid color-mix(in srgb, var(--color-accent) 35%, transparent); outline-offset: 0;
+}
+
+/* Anruf oder E-Mail als zwei Pillen. */
+.form__wahl { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.form__wahl legend { width: 100%; padding: 0; }
+.form__wahl label { position: relative; margin: 0; cursor: pointer; }
+.form__wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.form__wahl span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 100px; font-size: 15px; color: var(--color-text);
+  box-shadow: inset 0 0 0 1px #c9c9cf; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.form__wahl input:checked + span { background: #1d1a15; color: #fff; box-shadow: none; }
+.form__wahl input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* K04 · Fehler stehen am Feld, in Worten und mit Rand, nicht nur in Farbe. */
+.form__fehler {
+  display: flex; gap: 7px; align-items: flex-start;
+  margin: 7px 0 0; font-size: 14px; line-height: 1.45; color: #a3360b;
+}
+.form__fehler::before {
+  content: "!"; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: #a3360b;
+}
+body .form [aria-invalid="true"] { border-color: #a3360b; box-shadow: inset 0 0 0 1px #a3360b; }
+.form__zustimmung.form__feld { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.form__zustimmung .form__fehler { grid-column: 1 / -1; }
+.form__zustimmung label { font-size: 14px; color: #333; }
+
+/* K05 · Sendefehler: deutlich, ueber dem Knopf, in Lesegroesse. */
+.form__note {
+  font-size: 14px; line-height: 1.5; color: #a3360b;
+  padding: 12px 14px; border-radius: 12px; background: #fdf2ec;
+}
+.form__note a { color: #a3360b; font-weight: 600; }
+.form__legende { color: #5c5c5c; }
+
+/* K06 · Die Bestaetigung ist jetzt eine echte Ueberschrift mit Fokus. */
+.form__done h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -0.02em; margin: 0; outline: none; }
+.form__done p { font-size: 16px; color: #333; }
+
+/* M08 · 404: Wegweiser statt vier gleicher Karten mit Monospace-Nummern. */
+.wegweiser { list-style: none; margin: 0; padding: 0; max-width: 820px; border-top: 1px solid var(--color-divider); }
+.wegweiser li { border-bottom: 1px solid var(--color-divider); }
+.wegweiser a {
+  display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) auto; align-items: center;
+  gap: 8px 24px; padding: 22px 4px; text-decoration: none; color: var(--color-text);
+}
+.wegweiser__name { font-family: var(--font-heading); font-weight: 600; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.02em; }
+.wegweiser__satz { font-size: 15px; line-height: 1.5; color: #5c5c5c; }
+.wegweiser__pfeil { color: var(--color-accent); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.wegweiser a:hover .wegweiser__pfeil, .wegweiser a:focus-visible .wegweiser__pfeil { transform: translateX(5px); }
+.wegweiser a:hover .wegweiser__name { color: var(--color-accent); }
+@media (max-width: 640px) {
+  .wegweiser a { grid-template-columns: minmax(0, 1fr) auto; }
+  .wegweiser__satz { grid-row: 2; grid-column: 1; }
+  .wegweiser__pfeil { grid-row: 1 / span 2; grid-column: 2; }
+}
+
+/* ══ Runde 3 · Startseite ════════════════════════════════════════════ */
+
+/* M07 · Anruf-Knopf im Hero: hell, mit Hoerer, gleiche Hoehe wie der
+   Hauptknopf. Ziffern in Tabellenbreite, damit die Nummer ruhig steht. */
+.btn--tel { gap: 9px; font-variant-numeric: tabular-nums; }
+.btn--tel svg { flex: none; color: var(--color-accent); }
+
+/* Gezeichnete Zeichen im Check-Ergebnis: ein kleiner Kreis darum. */
+.finding__mark {
+  width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+  display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.finding { font-size: 14.5px; color: #333; }
+
+/* M06 · Abschluss: Die Fakten-Titel waren goldene Versalien und lasen
+   sich wie Eyebrows. Jetzt normale Schreibweise, Textfarbe, halbfett. */
+.abschluss__facts dt {
+  font-size: 16px; letter-spacing: -0.01em; text-transform: none;
+  font-weight: 600; color: var(--color-text);
+}
+.abschluss__facts dd { font-size: 15px; color: #5c5c5c; }
+
+/* ══ Runde 4 · Preise, Abschluss ═════════════════════════════════════ */
+
+/* B02 · "Alles aus ..., dazu:" macht die Pakete vergleichbar. Ohne Punkt,
+   halbfett, als Kopf der Liste. */
+.plan__features li.plan__plus { font-weight: 600; color: var(--color-text); }
+.plan__features li.plan__plus::before { display: none; }
+
+/* Studio zuerst am Handy: Wer nur den ersten Kasten sieht, soll den
+   empfohlenen sehen. */
+@media (max-width: 820px) {
+  .plans .plan--featured { order: -1; }
+}
+
+.plan__aside b { color: var(--color-text); font-weight: 600; }
+
+/* In jedem Paket: drei Punkte statt vier, ohne Umriss-Ziffern. */
+@media (min-width: 940px) {
+  .inklusive__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 939px) {
+  .inklusive__grid { grid-template-columns: minmax(0, 1fr); }
+  .inklusive__item, .inklusive__item:nth-child(2n+1) { padding-left: 0; border-left: 0; }
+}
+.inklusive__item h3 { font-size: 17px; }
+.inklusive__item p { font-size: 15px; color: #5c5c5c; }
+
+/* FAQ auf preise: ohne graues Band, also eine Haarlinie oben und unten
+   statt der weissen Karte. */
+.fragen__titel { margin-bottom: clamp(20px, 3vw, 32px); }
+#fragen .faq { border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); }
+.faq__a p { font-size: 16px; line-height: 1.65; color: #333; }
+.faq__a a { color: var(--color-accent); text-underline-offset: 3px; }
+
+/* M02 · Seitenabschluss .schluss: gehoert zum Rahmen. Eine ruhige
+   Flaeche direkt ueber dem Fuss, Frage links, zwei Wege rechts. */
+.schluss {
+  margin-top: clamp(40px, 6vw, 88px);
+  background: var(--color-surface, #f5f5f7);
+}
+.schluss__inner {
+  display: grid; gap: 22px 48px; align-items: center;
+  padding-block: clamp(44px, 6vw, 80px);
+}
+.schluss h2 {
+  margin: 0; max-width: 18ch;
+  font-size: clamp(28px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -0.035em;
+}
+.schluss__wege { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 900px) {
+  .schluss__inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .schluss__wege { justify-content: flex-end; }
+}
+/* Folgt der Abschluss direkt auf ein graues Band, braucht er Abstand
+   und eine Haarlinie, sonst laufen zwei Grauflaechen ineinander. */
+.band + .schluss { margin-top: 0; box-shadow: inset 0 1px 0 var(--color-divider); }
+
+/* M10 · probleme: Die Loesungen sahen trotz grauer Flaeche wie Knoepfe
+   aus (13 Pillen, eine davon wurde im Test angetippt). Jetzt eine flache
+   Liste mit gezeichnetem goldenen Haken, zwei Spalten ab Tablet. */
+.leck__fix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 600px) { .leck__fix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; } }
+.leck__fix li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 0; background: none; border-radius: 0;
+  font-size: 15px; line-height: 1.45; color: var(--color-text);
+}
+.leck__fix li::before {
+  content: ""; flex: none; width: 10px; height: 5.5px; margin: .42em 2px 0 1px;
+  border-left: 2px solid var(--color-accent); border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg);
+}
+
+/* Zeitmarke der Ablauf-Karten lag bei 3,9:1. */
+.karte-stufe__zeit { color: #55535a; }

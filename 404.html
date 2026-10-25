@@ -10,12 +10,11 @@
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css?v=51">
-<link rel="stylesheet" href="/styles/nocturne.css?v=51">
-<link rel="stylesheet" href="/styles/site.css?v=51">
-<link rel="stylesheet" href="/styles/hell.css?v=51">
-<link rel="stylesheet" href="/styles/apple.css?v=51">
-<link rel="stylesheet" href="/styles/linear.css?v=51">
+<link rel="stylesheet" href="/fonts/fonts.css?v=56">
+<link rel="stylesheet" href="/styles/nocturne.css?v=56">
+<link rel="stylesheet" href="/styles/site.css?v=56">
+<link rel="stylesheet" href="/styles/hell.css?v=56">
+<link rel="stylesheet" href="/styles/apple.css?v=56">
 </head>
 <body>
 
@@ -23,7 +22,7 @@
 
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="/index.html"><img class="header__mark" src="/assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+    <a class="header__brand" href="/index.html"><img class="header__mark" src="/assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
     <nav class="header__nav" aria-label="Hauptnavigation">
       <a href="/index.html">Start</a>
       <a href="/probleme.html">Probleme</a>
@@ -44,7 +43,7 @@
 <div class="menu" id="mobilmenu" data-menu hidden>
   <nav class="menu__panel" aria-label="Menü">
     <div class="menu__top">
-      <a class="menu__brand" href="/index.html"><img src="/assets/logo-mark.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
+      <a class="menu__brand" href="/index.html"><img src="/assets/logo-mark-dunkel.png" alt="" width="28" height="22">Servato&nbsp;Studio</a>
       <button type="button" class="menu__close" data-menu-close aria-label="Menü schließen">✕</button>
     </div>
     <a href="/index.html">Start</a>
@@ -60,38 +59,19 @@
 <main id="inhalt">
 
 <section class="wrap page-hero">
-  <div class="kicker">Fehler 404</div>
   <h1>Diese Seite gibt es <em class="serif">nicht</em>.</h1>
   <p class="muted">Vermutlich ein alter Link oder ein Tippfehler in der Adresse. Hier geht es weiter:</p>
 </section>
 
-<section class="wrap section" style="padding-top:clamp(16px,2vw,28px)">
-  <div class="overview">
-    <a class="overview__card" href="/index.html">
-      <span class="overview__no">01</span>
-      <span class="overview__ttl">Startseite</span>
-      <p class="overview__txt">Zurück zum Anfang, mit dem Website-Check in dreißig Sekunden.</p>
-      <span class="overview__go">Ansehen →</span>
-    </a>
-    <a class="overview__card" href="/leistungen.html">
-      <span class="overview__no">02</span>
-      <span class="overview__ttl">Leistungen</span>
-      <p class="overview__txt">Was drinsteckt und wie der Ablauf in vier Wochen aussieht.</p>
-      <span class="overview__go">Ansehen →</span>
-    </a>
-    <a class="overview__card" href="/preise.html">
-      <span class="overview__no">03</span>
-      <span class="overview__ttl">Preise</span>
-      <p class="overview__txt">Drei Festpreis-Pakete, dazu ein Rechner für Ihr Projekt.</p>
-      <span class="overview__go">Ansehen →</span>
-    </a>
-    <a class="overview__card" href="/kontakt.html">
-      <span class="overview__no">04</span>
-      <span class="overview__ttl">Kontakt</span>
-      <p class="overview__txt">Zwanzig Minuten am Telefon, danach ein schriftliches Angebot.</p>
-      <span class="overview__go">Anfragen →</span>
-    </a>
-  </div>
+<!-- Eigener Baustein .wegweiser, nur auf dieser Seite: eine Liste mit
+     Haarlinien statt vier gleicher Karten mit Nummern. -->
+<section class="wrap section" style="padding-top:clamp(8px,1.6vw,20px)">
+  <ul class="wegweiser">
+    <li><a href="/index.html"><span class="wegweiser__name">Startseite</span><span class="wegweiser__satz">Mit dem Website-Check in dreißig Sekunden.</span><svg class="wegweiser__pfeil" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="/arbeiten.html"><span class="wegweiser__name">Arbeiten</span><span class="wegweiser__satz">Drei Entwürfe für Restaurant, Praxis und Handwerk.</span><svg class="wegweiser__pfeil" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="/preise.html"><span class="wegweiser__name">Preise</span><span class="wegweiser__satz">Drei Festpreis-Pakete, schriftlich vor Projektstart.</span><svg class="wegweiser__pfeil" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="/kontakt.html"><span class="wegweiser__name">Kontakt</span><span class="wegweiser__satz">Anrufen oder schreiben, Antwort innerhalb eines Werktags.</span><svg class="wegweiser__pfeil" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
 </section>
 
 </main>
@@ -108,6 +88,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="/js/app.js?v=51"></script>
+<script src="/js/app.js?v=56"></script>
 </body>
 </html>
