@@ -46,11 +46,11 @@
 <!-- ?v=N an den Stylesheets: Browser halten CSS hartnaeckig im Cache.
      Beim Aendern des Designs saehe man sonst die alte Fassung und suchte den
      Fehler im Code statt im Cache. Zahl bei jeder Aenderung hochzaehlen. -->
-<link rel="stylesheet" href="fonts/fonts.css?v=56">
-<link rel="stylesheet" href="styles/nocturne.css?v=56">
-<link rel="stylesheet" href="styles/site.css?v=56">
-<link rel="stylesheet" href="styles/hell.css?v=56">
-<link rel="stylesheet" href="styles/apple.css?v=56">
+<link rel="stylesheet" href="fonts/fonts.css?v=59">
+<link rel="stylesheet" href="styles/nocturne.css?v=59">
+<link rel="stylesheet" href="styles/site.css?v=59">
+<link rel="stylesheet" href="styles/hell.css?v=59">
+<link rel="stylesheet" href="styles/apple.css?v=59">
 </head>
 <body>
 
@@ -104,16 +104,23 @@
 <div class="wrap">
   <div class="schaufenster" data-reveal data-stagger>
     <figure class="stueck">
-      <div class="stueck__bild">
-        <picture>
-          <source type="image/avif"
-                  srcset="assets/arbeiten/salzgarten-760.avif 760w, assets/arbeiten/salzgarten-1140.avif 1140w, assets/arbeiten/salzgarten-1520.avif 1520w"
-                  sizes="(min-width: 1080px) 1000px, 92vw">
-          <img src="assets/arbeiten/salzgarten-1140.jpg"
-               srcset="assets/arbeiten/salzgarten-760.jpg 760w, assets/arbeiten/salzgarten-1140.jpg 1140w, assets/arbeiten/salzgarten-1520.jpg 1520w"
-               sizes="(min-width: 1080px) 1000px, 92vw"
-               width="1140" height="712" fetchpriority="high" decoding="async"
-               alt="Startseite von Salzgarten: gro&szlig;e Serifen&uuml;berschrift auf cremefarbenem Grund, darunter ein Foto vom eingedeckten Gastraum.">
+      <div class="stueck__ansicht">
+        <div class="stueck__bild">
+          <picture>
+            <source type="image/avif"
+                    srcset="assets/arbeiten/salzgarten-760.avif 760w, assets/arbeiten/salzgarten-1140.avif 1140w, assets/arbeiten/salzgarten-1520.avif 1520w"
+                    sizes="(min-width: 1080px) 1000px, 92vw">
+            <img src="assets/arbeiten/salzgarten-1140.jpg"
+                 srcset="assets/arbeiten/salzgarten-760.jpg 760w, assets/arbeiten/salzgarten-1140.jpg 1140w, assets/arbeiten/salzgarten-1520.jpg 1520w"
+                 sizes="(min-width: 1080px) 1000px, 92vw"
+                 width="1140" height="712" fetchpriority="high" decoding="async"
+                 alt="Startseite von Salzgarten: gro&szlig;e Serifen&uuml;berschrift auf cremefarbenem Grund, darunter ein Foto vom eingedeckten Gastraum.">
+          </picture>
+        </div>
+        <picture class="stueck__handy">
+          <source type="image/avif" srcset="assets/arbeiten/salzgarten-handy-260.avif 260w, assets/arbeiten/salzgarten-handy-520.avif 520w" sizes="(min-width: 760px) 200px, 64vw">
+          <img src="assets/arbeiten/salzgarten-handy-260.jpg" srcset="assets/arbeiten/salzgarten-handy-260.jpg 260w, assets/arbeiten/salzgarten-handy-520.jpg 520w" sizes="(min-width: 760px) 200px, 64vw"
+               width="260" height="563" loading="lazy" decoding="async" alt="Dieselbe Startseite am Handy: oben der Konzept-Hinweis, darunter Name, Überschrift und die Knöpfe Speisekarte ansehen und Tisch reservieren.">
         </picture>
       </div>
       <figcaption class="stueck__text">
@@ -123,16 +130,23 @@
       </figcaption>
     </figure>
     <figure class="stueck">
-      <div class="stueck__bild">
-        <picture>
-          <source type="image/avif"
-                  srcset="assets/arbeiten/nordlicht-760.avif 760w, assets/arbeiten/nordlicht-1140.avif 1140w, assets/arbeiten/nordlicht-1520.avif 1520w"
-                  sizes="(min-width: 1080px) 1000px, 92vw">
-          <img src="assets/arbeiten/nordlicht-1140.jpg"
-               srcset="assets/arbeiten/nordlicht-760.jpg 760w, assets/arbeiten/nordlicht-1140.jpg 1140w, assets/arbeiten/nordlicht-1520.jpg 1520w"
-               sizes="(min-width: 1080px) 1000px, 92vw"
-               width="1140" height="712" loading="lazy" decoding="async"
-               alt="Startseite der Praxis Nordlicht: ruhige zweispaltige Aufteilung, links die &Uuml;berschrift, rechts ein Foto aus dem Behandlungszimmer.">
+      <div class="stueck__ansicht">
+        <div class="stueck__bild">
+          <picture>
+            <source type="image/avif"
+                    srcset="assets/arbeiten/nordlicht-760.avif 760w, assets/arbeiten/nordlicht-1140.avif 1140w, assets/arbeiten/nordlicht-1520.avif 1520w"
+                    sizes="(min-width: 1080px) 1000px, 92vw">
+            <img src="assets/arbeiten/nordlicht-1140.jpg"
+                 srcset="assets/arbeiten/nordlicht-760.jpg 760w, assets/arbeiten/nordlicht-1140.jpg 1140w, assets/arbeiten/nordlicht-1520.jpg 1520w"
+                 sizes="(min-width: 1080px) 1000px, 92vw"
+                 width="1140" height="712" loading="lazy" decoding="async"
+                 alt="Startseite der Praxis Nordlicht: ruhige zweispaltige Aufteilung, links die &Uuml;berschrift, rechts ein Foto aus dem Behandlungszimmer.">
+          </picture>
+        </div>
+        <picture class="stueck__handy">
+          <source type="image/avif" srcset="assets/arbeiten/nordlicht-handy-260.avif 260w, assets/arbeiten/nordlicht-handy-520.avif 520w" sizes="(min-width: 760px) 200px, 64vw">
+          <img src="assets/arbeiten/nordlicht-handy-260.jpg" srcset="assets/arbeiten/nordlicht-handy-260.jpg 260w, assets/arbeiten/nordlicht-handy-520.jpg 520w" sizes="(min-width: 760px) 200px, 64vw"
+               width="260" height="563" loading="lazy" decoding="async" alt="Dieselbe Startseite am Handy: Foto aus der Praxis, Überschrift und am unteren Rand eine feste Leiste mit Anrufen und Termin anfragen.">
         </picture>
       </div>
       <figcaption class="stueck__text">
@@ -142,16 +156,23 @@
       </figcaption>
     </figure>
     <figure class="stueck">
-      <div class="stueck__bild">
-        <picture>
-          <source type="image/avif"
-                  srcset="assets/arbeiten/steinweg-760.avif 760w, assets/arbeiten/steinweg-1140.avif 1140w, assets/arbeiten/steinweg-1520.avif 1520w"
-                  sizes="(min-width: 1080px) 1000px, 92vw">
-          <img src="assets/arbeiten/steinweg-1140.jpg"
-               srcset="assets/arbeiten/steinweg-760.jpg 760w, assets/arbeiten/steinweg-1140.jpg 1140w, assets/arbeiten/steinweg-1520.jpg 1520w"
-               sizes="(min-width: 1080px) 1000px, 92vw"
-               width="1140" height="712" loading="lazy" decoding="async"
-               alt="Startseite der Dachdeckerei Steinweg: dunkle Textfl&auml;che links, rechts ein Foto von einem Zimmerer im neuen Dachstuhl.">
+      <div class="stueck__ansicht">
+        <div class="stueck__bild">
+          <picture>
+            <source type="image/avif"
+                    srcset="assets/arbeiten/steinweg-760.avif 760w, assets/arbeiten/steinweg-1140.avif 1140w, assets/arbeiten/steinweg-1520.avif 1520w"
+                    sizes="(min-width: 1080px) 1000px, 92vw">
+            <img src="assets/arbeiten/steinweg-1140.jpg"
+                 srcset="assets/arbeiten/steinweg-760.jpg 760w, assets/arbeiten/steinweg-1140.jpg 1140w, assets/arbeiten/steinweg-1520.jpg 1520w"
+                 sizes="(min-width: 1080px) 1000px, 92vw"
+                 width="1140" height="712" loading="lazy" decoding="async"
+                 alt="Startseite der Dachdeckerei Steinweg: dunkle Textfl&auml;che links, rechts ein Foto von einem Zimmerer im neuen Dachstuhl.">
+          </picture>
+        </div>
+        <picture class="stueck__handy">
+          <source type="image/avif" srcset="assets/arbeiten/steinweg-handy-260.avif 260w, assets/arbeiten/steinweg-handy-520.avif 520w" sizes="(min-width: 760px) 200px, 64vw">
+          <img src="assets/arbeiten/steinweg-handy-260.jpg" srcset="assets/arbeiten/steinweg-handy-260.jpg 260w, assets/arbeiten/steinweg-handy-520.jpg 520w" sizes="(min-width: 760px) 200px, 64vw"
+               width="260" height="563" loading="lazy" decoding="async" alt="Dieselbe Startseite am Handy: Foto vom Dachstuhl, darunter die Überschrift Dächer halten länger als Versprechen.">
         </picture>
       </div>
       <figcaption class="stueck__text">
@@ -192,6 +213,6 @@
   <span class="footer__copy">© 2026</span>
 </footer>
 
-<script src="js/app.js?v=56"></script>
+<script src="js/app.js?v=59"></script>
 </body>
 </html>
