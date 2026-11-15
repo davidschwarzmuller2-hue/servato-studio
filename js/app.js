@@ -413,12 +413,26 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
   let versucht = false;
   pflicht.forEach(f => f.addEventListener(f.type === 'checkbox' ? 'change' : 'input', () => { if (versucht) pruefen(f); }));
 
+  /* Postel: Eingaben grosszuegig annehmen und selbst aufraeumen, statt
+     Fehler zu werfen. Leerzeichen in der E-Mail, Grossschreibung, Komma
+     statt Punkt vor der Endung; Telefon in jeder Schreibweise. */
+  $$('input:not([type=checkbox]):not([type=radio]):not([type=hidden])', form).forEach(f =>
+    f.addEventListener('blur', () => { f.value = f.value.replace(/\s+/g, ' ').trim(); }));
+  const mail = $('#sv-mail', form);
+  mail.addEventListener('blur', () => {
+    mail.value = mail.value.replace(/\s+/g, '').toLowerCase().replace(/,(?=[a-z]{2,}$)/, '.');
+    if (versucht) pruefen(mail);
+  });
+  telefon.addEventListener('blur', () => {
+    telefon.value = telefon.value.replace(/[^\d+ /()-]/g, ' ').replace(/\s+/g, ' ').trim();
+  });
+
   function showError() {
     formNote.hidden = false;
     formNote.innerHTML =
       'Das Absenden hat gerade nicht geklappt. Schreiben Sie mir direkt an ' +
       '<a href="mailto:servatostudio@gmail.com">servatostudio@gmail.com</a> ' +
-      'oder rufen Sie an: <a href="tel:+491789126559">0178 9126559</a>.';
+      'oder rufen Sie an: <a href="tel:+491789126559">0178 912 6559</a>.';
     formNote.tabIndex = -1;
     formNote.focus();
   }
@@ -429,7 +443,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
       '<h2 tabindex="-1">Danke, Ihre Anfrage ist da.</h2>' +
       '<p>' + (anruf ? 'Ich rufe Sie innerhalb eines Werktags zurück.'
                      : 'Ich antworte Ihnen innerhalb eines Werktags per E-Mail.') +
-      ' Wenn es eilt: <a href="tel:+491789126559">0178 9126559</a>.</p>' +
+      ' Wenn es eilt: <a href="tel:+491789126559">0178 912 6559</a>.</p>' +
       '</div>';
     $('h2', form).focus();
   }
@@ -438,7 +452,20 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
     e.preventDefault();
     versucht = true;
     const falsch = pflicht.filter(f => !f.closest('[hidden]') && !pruefen(f));
-    if (falsch.length) { falsch[0].focus(); return; }
+    if (falsch.length) {
+      /* Uebertriebenes Feedback: falsche Felder schuetteln kurz. */
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        falsch.forEach(f => {
+          const ziel = f.type === 'checkbox' ? f.closest('.form__feld') : f;
+          ziel.classList.remove('schuetteln');
+          void ziel.offsetWidth;
+          ziel.classList.add('schuetteln');
+          ziel.addEventListener('animationend', () => ziel.classList.remove('schuetteln'), { once: true });
+        });
+      }
+      falsch[0].focus();
+      return;
+    }
 
     const anruf = telefon.required;
     const btn = $('button[type="submit"]', form);
@@ -479,7 +506,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
       targets.push(el);
     };
     if (gi > 0) prep(group, 0);                                  // Hero blendet nicht ein
-    $$('[data-stagger] > *', group).forEach((kid, i) => prep(kid, 80 + i * 90));
+    $$('[data-stagger] > *', group).forEach((kid, i) => prep(kid, 60 + Math.min(i, 4) * 60));  // 60 ms je Stufe, max. 5 Stufen
   });
 
   const io = new IntersectionObserver(entries => {
