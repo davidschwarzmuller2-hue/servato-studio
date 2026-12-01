@@ -9,3 +9,7 @@ desktop.ini
 # Zips und Sicherungen, die nicht auf die Seite gehören
 *.zip
 *.bak
+
+# Cloudflare-Bauordner (cloudflare_bauen.py) und Wrangler-Arbeitsordner
+_site/
+.wrangler/

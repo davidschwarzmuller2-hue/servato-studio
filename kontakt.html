@@ -126,9 +126,7 @@
     <!-- Kein novalidate im HTML: Ohne JavaScript prueft der Browser die
          Pflichtfelder selbst. Mit JavaScript schaltet initForm die Pruefung
          auf die eigenen Meldungen um. -->
-    <form class="form" data-contact-form name="kontakt" method="POST" action="/danke.html"
-          data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="kontakt">
+    <form class="form" data-contact-form name="kontakt" method="POST" action="/api/kontakt">
       <input type="hidden" name="paket" value="" data-form-paket>
       <p class="form__hp" aria-hidden="true"><label>Dieses Feld bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="form__feld">

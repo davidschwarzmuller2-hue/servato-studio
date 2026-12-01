@@ -334,7 +334,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
 })();
 
 /* =====================================================================
-   5) Kontaktformular — Absendung über Netlify Forms (AJAX)
+   5) Kontaktformular — Absendung an /api/kontakt (Cloudflare Worker, worker/index.js)
    ===================================================================== */
 
 (function initForm() {
@@ -475,7 +475,7 @@ const ICON_HINWEIS = '<svg aria-hidden="true" width="12" height="12" viewBox="0 
 
     try {
       const body = new URLSearchParams(new FormData(form)).toString();
-      const res = await fetch('/', {
+      const res = await fetch('/api/kontakt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body
